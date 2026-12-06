@@ -5,7 +5,7 @@ class UtilityItemModel {
   final String subtitle;
   final IconData icon;
   final Color color;
-    final int tabIndex;
+
   final WidgetBuilder builder;
   const UtilityItemModel({
     required this.title,
@@ -13,6 +13,5 @@ class UtilityItemModel {
     required this.icon,
     required this.color,
     required this.builder,
-    required this.tabIndex
   });
 }
