@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:multiple_screens/main.dart';
-import 'package:multiple_screens/screens/tab_screen.dart';
+import 'package:multiple_screens/screens/home_screen.dart';
+import 'package:multiple_screens/screens/todo_screen.dart';
 import 'package:multiple_screens/screens/bmi_screen.dart';
 import 'package:multiple_screens/screens/calculator_screen.dart';
 
@@ -24,7 +24,7 @@ class _SwipeScreenState extends State<SwipeScreens> {
   void _onTabTapped(int index) {
     _controller.animateToPage(
       index,
-      duration: const Duration(microseconds: 600),
+      duration: const Duration(milliseconds: 200),
       curve: Curves.easeInCubic,
     );
   }
@@ -42,11 +42,11 @@ class _SwipeScreenState extends State<SwipeScreens> {
       body: PageView(
         controller: _controller,
         onPageChanged: _onPageChanged,
-        children: const [
+        children:  [
           Calculator(),
-          HomeScreen(title: "Home"),
+          HomeScreen(onItemTap: _onTabTapped),
           BmiScreen(),
-          TabScreen(),
+          TodoScreen(),
         ],
       ),
       bottomNavigationBar: Padding(

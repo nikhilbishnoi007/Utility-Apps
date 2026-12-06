@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:multiple_screens/widgets/tab_widgets.dart';
 
-class TabScreen extends StatefulWidget {
-  const TabScreen({super.key});
+class TodoScreen extends StatefulWidget {
+  const TodoScreen({super.key});
   @override
-  State<TabScreen> createState() => _TabScreenState();
+  State<TodoScreen> createState() => _TodoScreenState();
 }
 
-class _TabScreenState extends State<TabScreen> {
+class _TodoScreenState extends State<TodoScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(

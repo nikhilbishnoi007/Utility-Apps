@@ -1,162 +1,85 @@
 import 'package:flutter/material.dart';
+import 'package:multiple_screens/models/utilityitem_model.dart';
 
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+class UtilityCard extends StatelessWidget {
+  final UtilityItemModel item;
+   final VoidCallback onTap;
 
-var userdetail = [
-  {"name": "nikhil", "RollNo": 1001, "avatar": "assets/images/boy5avatar.jpg"},
-  {
-    "name": "priyanka",
-    "RollNo": 1002,
-    "avatar": "assets/images/girlavatar.jpg",
-  },
-  {"name": "dilshan", "RollNo": 1003, "avatar": "assets/images/boy1avatar.jpg"},
-  {"name": "khushi", "RollNo": 1004, "avatar": "assets/images/girl1avatar.jpg"},
-  {"name": "vikash", "RollNo": 1005, "avatar": "assets/images/boy2avatar.jpg"},
-  {"name": "hacker", "RollNo": 1006, "avatar": "assets/images/boy3avatar.jpg"},
-  {"name": "manish", "RollNo": 1007, "avatar": "assets/images/boy4avatar.jpg"},
-  {"name": "apurva", "RollNo": 1008, "avatar": "assets/images/girl2avatar.jpg"},
-  {"name": "ankit", "RollNo": 1009, "avatar": "assets/images/boyavatar.jpg"},
-  {"name": "zaheer", "RollNo": 1010, "avatar": "assets/images/boy6avatar.jpg"},
-];
+  const UtilityCard({super.key, required this.item,required this.onTap});
 
-class One extends StatelessWidget {
-  const One({super.key});
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      flex: 1,
-      child: ListView.builder(
-        itemBuilder: (context, index) {
-          return Padding(
-            padding: EdgeInsetsGeometry.all(3),
-            child: SizedBox(
-              width: 100,
-              height: 100,
-
-              child: CircleAvatar(
-                backgroundImage: AssetImage(
-                  userdetail[index]["avatar"] as String,
+    return Card(
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      color: item.color.withAlpha(28),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: item.color,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(item.icon, color: Colors.white, size: 24),
+              ),
+              const Spacer(),
+              Text(
+                item.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-            ),
-          );
-        },
-        itemCount: userdetail.length,
-        scrollDirection: Axis.horizontal,
-      ),
-    );
-  }
-}
-
-class Two extends StatelessWidget {
-  const Two({super.key});
-  String capatalize(String text) {
-    if (text.isEmpty) return text;
-    return text[0].toUpperCase() + text.substring(1);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      flex: 5,
-      child: ListView.builder(
-        itemCount: userdetail.length,
-        itemBuilder: ((context, index) => Padding(
-          padding: EdgeInsetsGeometry.all(10),
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundImage: AssetImage(
-                userdetail[index]["avatar"] as String,
+              const SizedBox(height: 2),
+              Text(
+                item.subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12, color: Colors.grey[700]),
               ),
-            ),
-            title: Text(
-              capatalize(userdetail[index]["name"] as String),
-              style: TextStyle(color: Colors.black),
-            ),
-            subtitle: Text(
-              "${userdetail[index]["RollNo"]}",
-              style: TextStyle(color: Colors.blueGrey),
-            ),
-            trailing: FaIcon(FontAwesomeIcons.instagram, color: Colors.red),
+            ],
           ),
-        )),
-      ),
-    );
-  }
-}
-
-class Three extends StatelessWidget {
-  const Three({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      flex: 2,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: 10,
-        itemBuilder: (context, index) {
-          return Padding(
-            padding: EdgeInsetsGeometry.all(10),
-            child: Container(
-              width: 200,
-              height: 50,
-              decoration: BoxDecoration(
-                color: Colors.blue,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Center(
-                child: RichText(
-                  text: TextSpan(
-                    children: <TextSpan>[
-                      TextSpan(text: "hello"),
-                      TextSpan(
-                        text: " ${userdetail[index]["name"]}",
-                        style: TextStyle(
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 20,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class Four extends StatelessWidget {
-  const Four({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      flex: 2,
-      child: GridView.builder(
-        itemCount: 10,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
         ),
-        itemBuilder: (context, index) {
-          return Padding(
-            padding: EdgeInsetsGeometry.all(10),
-            child: Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                color: Colors.grey,
-                borderRadius: BorderRadius.circular(20),
-              ),
-            ),
-          );
-        },
       ),
     );
   }
 }
 
+class ComingSoonCard extends StatelessWidget {
+  const ComingSoonCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      elevation: 0,
+      color: Colors.grey.withAlpha(25),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: Colors.grey.withAlpha(90)),
+      ),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.add_rounded, size: 32, color: Colors.grey[600]),
+            const SizedBox(height: 6),
+            Text(
+              'More coming soon',
+              style: TextStyle(color: Colors.grey[600]),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
