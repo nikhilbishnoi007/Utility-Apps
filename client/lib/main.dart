@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:multiple_screens/screens/splash_screen.dart';
+import 'package:multiple_screens/screens/home_screen.dart';
 
 
 void main() {
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.white,
         colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 32, 78, 163)),
       ),
-      home:  const SplashScreen(),
+      home:  const HomeScreen(),
     );
   }
 }
