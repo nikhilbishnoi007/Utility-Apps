@@ -94,8 +94,7 @@ class _BmiScreenState extends State<BmiScreen> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          // bottom padding taaki floating bottom bar ke neeche content na chhupe
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 110),
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

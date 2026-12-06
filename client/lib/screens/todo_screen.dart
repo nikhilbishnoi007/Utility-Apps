@@ -60,7 +60,7 @@ class _TodoScreenState extends State<TodoScreen> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 110),
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -166,49 +166,62 @@ class _TodoScreenState extends State<TodoScreen> {
   }
 
   Widget _buildAddRow() {
-    return Row(
-      children: [
-        Expanded(
-          child: TextField(
-            controller: _controller,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _add(),
-            style: const TextStyle(fontSize: 16),
-            decoration: InputDecoration(
-              hintText: 'Add a new task',
-              prefixIcon: const Icon(Icons.edit_rounded, color: _orange),
-              filled: true,
-              fillColor: Colors.grey.withAlpha(25),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide.none,
+    final formKey=GlobalKey<FormState>();
+    return Form(
+      key: formKey,
+      child: Row(
+        children: [
+          Expanded(
+            child: TextFormField(
+              controller: _controller,
+              textInputAction: TextInputAction.done,
+              style: const TextStyle(fontSize: 16),
+              decoration: InputDecoration(
+                hintText: 'Add a new task',
+                prefixIcon: const Icon(Icons.edit_rounded, color: _orange),
+                filled: true,
+                fillColor: Colors.grey.withAlpha(25),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none,
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: const BorderSide(color: _orange, width: 2),
+                ),
               ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-                borderSide: const BorderSide(color: _orange, width: 2),
-              ),
+              validator: (value){
+                if(value==null || value.isEmpty){
+                  return 'This field is required';
+                }
+                return null;
+              },
             ),
           ),
-        ),
-        const SizedBox(width: 12),
-        SizedBox(
-          height: 56,
-          width: 56,
-          child: ElevatedButton(
-            onPressed: _add,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _orange,
-              foregroundColor: Colors.white,
-              elevation: 0,
-              padding: EdgeInsets.zero,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+          const SizedBox(width: 12),
+          SizedBox(
+            height: 56,
+            width: 56,
+            child: ElevatedButton(
+              onPressed: (){
+                if(formKey.currentState!.validate()){
+                  _add();
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _orange,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                padding: EdgeInsets.zero,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
               ),
+              child: const Icon(Icons.add_rounded, size: 28),
             ),
-            child: const Icon(Icons.add_rounded, size: 28),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
