@@ -3,9 +3,8 @@ import 'package:multiple_screens/models/utilityitem_model.dart';
 
 class UtilityCard extends StatelessWidget {
   final UtilityItemModel item;
-   final VoidCallback onTap;
 
-  const UtilityCard({super.key, required this.item,required this.onTap});
+  const UtilityCard({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +15,9 @@ class UtilityCard extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
-        onTap: onTap,
+        onTap: (){
+          Navigator.push(context, MaterialPageRoute(builder: item.builder));
+        },
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(

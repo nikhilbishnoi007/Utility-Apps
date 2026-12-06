@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:multiple_screens/models/utilityitem_model.dart';
 import 'package:multiple_screens/screens/bmi_screen.dart';
 import 'package:multiple_screens/screens/calculator_screen.dart';
+import 'package:multiple_screens/screens/todo_screen.dart';
 import 'package:multiple_screens/widgets/home_widgets.dart';
 
 class HomeScreen extends StatelessWidget {
-  final ValueChanged<int> onItemTap;
-  const HomeScreen({super.key, required this.onItemTap});
+  const HomeScreen({super.key});
 
   static final List<UtilityItemModel> _items = [
     UtilityItemModel(
@@ -15,7 +15,6 @@ class HomeScreen extends StatelessWidget {
       icon: Icons.calculate_rounded,
       color: const Color(0xFF02569B),
       builder: (context) => const Calculator(),
-      tabIndex: 0,
     ),
     UtilityItemModel(
       title: 'BMI Calculator',
@@ -23,7 +22,13 @@ class HomeScreen extends StatelessWidget {
       icon: Icons.monitor_weight_rounded,
       color: const Color(0xFF2E9E6B),
       builder: (context) => const BmiScreen(),
-      tabIndex: 2,
+    ),
+    UtilityItemModel(
+      title: 'Todo',
+      subtitle: 'Track your tasks',
+      icon: Icons.checklist_rounded,
+      color: const Color(0xFFE8833A),
+      builder: (context) => const TodoScreen(),
     ),
   ];
 
@@ -64,13 +69,7 @@ class HomeScreen extends StatelessWidget {
                       return const ComingSoonCard();
                     }
                     final item = _items[index];
-                    return UtilityCard(
-                      item: item,
-                      onTap: () { 
-                        debugPrint('Card tapped: ${item.title} -> ${item.tabIndex}');
-                        onItemTap(item.tabIndex);
-                      }
-                    );
+                    return UtilityCard(item: item);
                   },
                 ),
               ),
