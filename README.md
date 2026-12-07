@@ -1,28 +1,73 @@
-# Utility App
+# Utility Apps
 
-A Flutter project with multiple screens, featuring a **Calculator**, a **BMI Calculator** and a **Todo** app. Built to practice Flutter UI, navigation between screens, and state management with BLoC.
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)](https://dart.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+A Flutter app that brings everyday tools together in one place: a **Calculator**, a **BMI Calculator** and a **Todo** manager.
+
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Getting Started](#getting-started)
+- [Build](#build)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
 
 ## Features
 
-- **Home screen** with a card for each app, tap a card to open it
-- **Calculator**: add, subtract, multiply and divide with decimal support and divide-by-zero handling
-- **BMI Calculator**: calculates Body Mass Index from weight and height (feet and inches), shows the WHO category and a BMI scale
-- **Todo**: add tasks, mark them done, delete them (button or swipe), filter by All / Active / Done, and track progress
-- Todo state is managed with the **BLoC** pattern (events, states and a bloc)
-- More utility apps coming soon
+### Calculator
+- Addition, subtraction, multiplication and division
+- Decimal number support
+- Divide-by-zero and invalid input handling
+
+### BMI Calculator
+- Calculates BMI from weight (kg) and height (feet and inches)
+- Shows the WHO category with a visual BMI scale
+
+| BMI | Category |
+|-----|----------|
+| Below 18.5 | Underweight |
+| 18.5 - 24.9 | Normal |
+| 25 - 29.9 | Overweight |
+| 30 and above | Obese |
+
+### Todo
+- Add, complete and delete tasks (delete by button or swipe)
+- Filter tasks by All, Active and Done
+- Progress summary of completed tasks
+- Input validation with user feedback
 
 ## Tech Stack
 
-- [Flutter](https://flutter.dev/)
-- [Dart](https://dart.dev/)
-- [flutter_bloc](https://pub.dev/packages/flutter_bloc) for state management
+| Area | Technology |
+|------|------------|
+| Framework | [Flutter](https://flutter.dev/) |
+| Language | [Dart](https://dart.dev/) |
+| State management | [flutter_bloc](https://pub.dev/packages/flutter_bloc) |
 
-## Project Structure
+## Architecture
+
+The Todo feature follows the **BLoC** pattern, keeping UI and business logic separate:
+
+```
+UI  --(event)-->  TodoBloc  --(state)-->  UI
+```
+
+- **Events** describe user actions (add, toggle, delete, change filter)
+- **State** is immutable and holds the task list, the active filter and any error message
+- **Bloc** handles each event and emits a new state
+
+### Project Structure
 
 ```
 lib/
 ├── bloc/       # TodoBloc, events and state
-├── models/     # Data models (Task, filter)
+├── models/     # Data models
 ├── screens/    # Home, Calculator, BMI and Todo screens
 ├── widgets/    # Reusable UI widgets
 └── main.dart
@@ -32,10 +77,10 @@ lib/
 
 ### Prerequisites
 
-- Flutter SDK installed ([installation guide](https://docs.flutter.dev/get-started/install))
-- An emulator, simulator, or a physical device
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel)
+- An emulator, simulator or a physical device
 
-### Run locally
+### Installation
 
 ```bash
 # Clone the repository
@@ -51,29 +96,46 @@ flutter pub get
 flutter run
 ```
 
-## BMI Categories (WHO)
+### Code quality
 
-| BMI | Category |
-|-----|----------|
-| Below 18.5 | Underweight |
-| 18.5 - 24.9 | Normal |
-| 25 - 29.9 | Overweight |
-| 30 and above | Obese |
+```bash
+flutter analyze
+```
+
+## Build
+
+```bash
+# Android APK
+flutter build apk --release
+
+# Android App Bundle (Play Store)
+flutter build appbundle --release
+```
 
 ## Roadmap
 
 - [x] Calculator
 - [x] BMI Calculator
-- [x] Todo list (BLoC)
-- [ ] Save todos locally so they stay after closing the app
+- [x] Todo with BLoC
+- [ ] Persist todos locally
 - [ ] Unit converter
 - [ ] Dark mode
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m "Add your feature"`)
+4. Push the branch (`git push origin feature/your-feature`)
+5. Open a pull request
+
+## License
+
+Distributed under the [MIT License](LICENSE).
 
 ## Author
 
 **Nikhil**
 GitHub: [@nikhilbishnoi007](https://github.com/nikhilbishnoi007)
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
